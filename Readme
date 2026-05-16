@@ -1,0 +1,32 @@
+# Up Next
+
+Up Next is a simple web application that helps you keep track of your favorite TV shows. I
+
+You can try it live here: https://up-next-iota.vercel.app
+
+## Features
+
+- Search and add TV shows to your tracking list
+- See a live countdown to the next episode for currently airing shows
+- View your upcoming episodes on a monthly calendar
+- Export and import your list of shows to easily back up your data
+- All data is saved locally in your browser, so no account is required
+
+## Running locally
+
+If you want to run the project on your own machine, follow these steps:
+
+1. Clone the repository:
+git clone https://github.com/tryankita/UpNext.git
+
+2. Navigate into the project folder:
+cd UpNext
+
+3. Start a local web server. You can use any static file server. For example, if you have Node.js installed, you can use serve:
+npx serve
+
+4. Open your browser and navigate to the local address provided by the server (usually http://localhost:3000).
+
+## How it works
+
+The project is built using standard HTML, CSS, and vanilla JavaScript without any external frontend frameworks. It fetches show information and schedules using the free, public TVmaze API. All of your saved shows are stored directly in your browser's local storage.
