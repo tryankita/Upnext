@@ -350,3 +350,484 @@ header {
     color: var(--text-dim);
     margin-bottom: 4px;
 }
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.icon-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--text);
+    transform: translateY(-1px);
+}
+main {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+}
+.view {
+    display: none;
+}
+.view.active {
+    display: block;
+    animation: fadeUp 0.35s ease;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.section-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+.filter-pills {
+    display: flex;
+    gap: 4px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xs);
+    padding: 3px;
+}
+.pill {
+    padding: 5px 14px;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.pill:hover {
+    color: var(--text);
+}
+.pill.active {
+    background: var(--bg-card-hover);
+    color: var(--text);
+}
+.shows-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+.show-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    animation: fadeUp 0.4s ease both;
+}
+.show-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+.card-top {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding: 16px 16px 0;
+}
+.card-poster {
+    width: 70px;
+    height: 100px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--glass);
+}
+.card-info {
+    flex: 1;
+    min-width: 0;
+}
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.card-meta {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.card-meta .sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-faint);
+}
+.card-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 6px;
+}
+.card-status.running {
+    background: rgba(90, 212, 158, 0.15);
+    color: var(--success);
+}
+.card-status.ended {
+    background: rgba(212, 90, 90, 0.15);
+    color: var(--danger);
+}
+.card-status.tbd {
+    background: rgba(212, 165, 90, 0.15);
+    color: var(--accent-gold);
+}
+.status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.card-remove {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    border-radius: 50%;
+    color: var(--text-dim);
+    cursor: pointer;
+    opacity: 0;
+    transition: var(--transition);
+}
+.show-card:hover .card-remove {
+    opacity: 1;
+}
+.card-remove:hover {
+    background: var(--danger);
+    color: #fff;
+}
+.card-countdown {
+    padding: 14px 16px;
+    border-top: 1px solid var(--glass-border);
+    margin-top: 14px;
+}
+.countdown-label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.countdown-ep {
+    color: var(--accent);
+    font-weight: 500;
+}
+.countdown-boxes {
+    display: flex;
+    gap: 8px;
+}
+.cd-box {
+    flex: 1;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: var(--radius-xs);
+    padding: 8px 4px;
+}
+.cd-num {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.cd-unit {
+    font-size: 0.65rem;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+}
+.countdown-none {
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    font-style: italic;
+}
+.calendar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.cal-month {
+    font-size: 1.3rem;
+    font-weight: 600;
+    min-width: 180px;
+    text-align: center;
+}
+.cal-arrow {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xs);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.cal-arrow:hover {
+    background: var(--bg-card-hover);
+    color: var(--text);
+}
+.cal-today-btn {
+    margin-left: auto;
+    padding: 7px 16px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xs);
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.cal-today-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--text);
+}
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+.cal-day-name {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-faint);
+    padding: 8px 0;
+}
+.cal-cell {
+    min-height: 100px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-xs);
+    padding: 6px;
+    transition: var(--transition);
+}
+.cal-cell:hover {
+    background: var(--bg-card-hover);
+}
+.cal-cell.other-month {
+    opacity: 0.3;
+}
+.cal-cell.today {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+.cal-date {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+}
+.cal-cell.today .cal-date {
+    color: var(--accent);
+    font-weight: 700;
+}
+.cal-ep {
+    font-size: 0.68rem;
+    padding: 3px 6px;
+    background: rgba(244, 160, 181, 0.12);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 3px;
+    color: var(--text);
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: default;
+}
+.cal-ep:hover {
+    background: rgba(244, 160, 181, 0.2);
+}
+
+.bg-blobs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+}
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #f4a0b5 0%, transparent 70%);
+    top: -200px;
+    right: -100px;
+    animation: drift1 20s ease-in-out infinite;
+}
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #e8855a 0%, transparent 70%);
+    bottom: -150px;
+    left: -100px;
+    animation: drift2 25s ease-in-out infinite;
+}
+.blob-3 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #d4a55a 0%, transparent 70%);
+    top: 40%;
+    left: 40%;
+    animation: drift3 18s ease-in-out infinite;
+}
+@keyframes drift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-80px, 60px) scale(1.1); }
+}
+@keyframes drift2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(60px, -80px) scale(1.15); }
+}
+@keyframes drift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-50px, -40px) scale(0.9); }
+}
+.empty-sub {
+    font-size: 0.85rem;
+    color: var(--text-faint);
+}
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.toast {
+    padding: 12px 20px;
+    background: rgba(40, 28, 36, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    animation: toastIn 0.3s ease;
+}
+.toast.out {
+    animation: toastOut 0.25s ease forwards;
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastOut {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-8px) scale(0.95); }
+}
+@media (max-width: 768px) {
+    header {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+    .header-nav {
+        order: 3;
+        margin-left: 0;
+        width: 100%;
+    }
+    .nav-btn {
+        flex: 1;
+        justify-content: center;
+    }
+    .add-btn {
+        margin-left: auto;
+    }
+    .add-btn span {
+        display: none;
+    }
+    main {
+        padding: 20px 16px;
+    }
+    .shows-grid {
+        grid-template-columns: 1fr;
+    }
+    .section-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .calendar-grid {
+        gap: 1px;
+    }
+    .cal-cell {
+        min-height: 70px;
+        padding: 4px;
+    }
+    .cal-ep {
+        font-size: 0.6rem;
+        padding: 2px 4px;
+    }
+    .cal-month {
+        font-size: 1.1rem;
+        min-width: auto;
+    }
+}
+@media (max-width: 480px) {
+    .nav-btn svg {
+        display: none;
+    }
+}
+
